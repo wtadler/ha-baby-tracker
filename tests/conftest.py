@@ -17,6 +17,8 @@ from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
 )
+from pytest_homeassistant_custom_component.syrupy import HomeAssistantSnapshotExtension
+from syrupy.assertion import SnapshotAssertion
 
 from custom_components.baby_tracker.const import CONF_DEVICE_UUID, DOMAIN
 
@@ -40,6 +42,18 @@ from .factories import (
 )
 from .fake_server import FakeClient, FakeServer
 from .helpers import LOCAL_NOW  # Core PR 2
+
+
+@pytest.fixture
+def snapshot(snapshot: SnapshotAssertion) -> SnapshotAssertion:
+    """Snapshots with Home Assistant's extension, whatever order the plugins load in.
+
+    The Home Assistant plugin overrides syrupy's ``snapshot`` fixture only when it loads after
+    syrupy, and entry-point order isn't fixed. When syrupy loaded last on CI, every snapshot fell
+    back to syrupy's default extension and its ``__snapshots__`` directory, so none were found.
+    A conftest fixture overrides both plugins.
+    """
+    return snapshot.use_extension(HomeAssistantSnapshotExtension)
 
 
 # HACS-only: core's tests run in core's environment, where the recorder fixtures work as they are
