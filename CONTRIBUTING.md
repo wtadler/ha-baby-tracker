@@ -47,6 +47,9 @@ published on PyPI and pinned in `manifest.json` and `requirements_test.txt`.
 
 `PROTOCOL.md` documents the sync service, and `GLOSSARY.md` the terms used in the code.
 
+Every change to `main` goes through a pull request that needs an approval from @wtadler, and only
+he publishes releases.
+
 ## Core submission
 
 This repository is a custom integration, so its manifest keeps a few keys that core handles
